@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Flow - Unleash Your Power</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* ---------- STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      color: #e0ffe0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      transition: all 0.4s;
+    }
+
+    nav.scrolled {
+      padding: 0.9rem 5%;
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .logo {
+      font-size: 2.6rem;
+      color: #39ff14;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-shadow: 0 0 15px #39ff14aa;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #39ff1444;
+      }
+
+      to {
+        text-shadow: 0 0 25px #39ff14cc, 0 0 40px #39ff1499;
+      }
+    }
+
+    .nav-links a {
+      color: #d0ffd0;
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #39ff14;
+      text-shadow: 0 0 12px #39ff1488;
+    }
+
+    .auth-btn {
+      padding: 0.7rem 2rem;
+      background: transparent;
+      border: 2px solid #39ff14;
+      border-radius: 50px;
+      color: #39ff14;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 0 15px #39ff1433;
+    }
+
+    .auth-btn:hover {
+      background: #39ff14;
+      color: #000;
+      box-shadow: 0 0 30px #39ff1499;
+      transform: scale(1.08);
+    }
+
+    #hero {
+      height: 100vh;
+      min-height: 720px;
+      background: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 20, 0, 0.75)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5%;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(5rem, 13vw, 10rem);
+      color: #fff;
+      line-height: 0.92;
+      margin-bottom: 1.8rem;
+      text-shadow: 0 8px 25px #000;
+    }
+
+    .hero-content h1 span {
+      color: #39ff14;
+      text-shadow: 0 0 30px #39ff14aa;
+    }
+
+    .hero-content p {
+      font-size: 1.5rem;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+      color: #c0ffc0;
+    }
+
+    section {
+      padding: 9rem 5%;
+    }
+
+    h2 {
+      font-size: 5.5rem;
+      text-align: center;
+      margin-bottom: 4.5rem;
+      color: #39ff14;
+      text-shadow: 0 0 20px #39ff1444;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #0a0a0a;
+      padding: 2.5rem;
+      border-radius: 18px;
+      border: 1px solid #1a3f1a;
+      transition: all 0.5s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.03);
+      border-color: #39ff14;
+      box-shadow: 0 25px 50px #39ff1422;
+    }
+
+    .card h3 {
+      font-size: 2.4rem;
+      margin-bottom: 1.3rem;
+      color: #39ff14;
+    }
+
+    .about-text,
+    .contact-info {
+      font-size: 1.35rem;
+      max-width: 900px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+      color: #c8ffc8;
+    }
+
+    .contact-info a {
+      color: #39ff14;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-shadow: 0 0 15px #39ff14;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #050505;
+      padding: 3.5rem 2.8rem;
+      border-radius: 20px;
+      width: 92%;
+      max-width: 500px;
+      border: 2px solid #1a3f1a;
+      box-shadow: 0 0 60px #39ff1433;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.8rem;
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: #39ff14;
+    }
+
+    .modal h2 {
+      margin-bottom: 2.2rem;
+      font-size: 3.5rem;
+      color: #39ff14;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1.1rem 1.4rem;
+      border: 1px solid #1a3f1a;
+      border-radius: 10px;
+      background: #0f0f0f;
+      color: #e0ffe0;
+      font-size: 1.15rem;
+    }
+
+    input:focus {
+      border-color: #39ff14;
+      box-shadow: 0 0 12px #39ff1444;
+      outline: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1.2rem;
+      background: #39ff14;
+      border: none;
+      border-radius: 50px;
+      color: #000;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1.2rem;
+      transition: all 0.4s;
+    }
+
+    .submit-btn:hover {
+      background: #2ae00e;
+      box-shadow: 0 0 35px #39ff1488;
+      transform: scale(1.04);
+    }
+
+    footer {
+      text-align: center;
+      padding: 5rem 0 2.5rem;
+      color: #444;
+      border-top: 1px solid #1a3f1a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo">GYM FLOW</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#timings">Timings</a>
+      <a href="#plans">Plans</a>
+      <a href="#contact">Contact Us</a>
+      <button id="authBtn" class="auth-btn">Login</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" data-aos="fade-up" data-aos-duration="1200">
+    <div class="hero-content">
+      <h1>UNLEASH<span> YOUR</span><br>INNER BEAST</h1>
+      <p>Gym Flow Karachi – Break limits. Build legends. Neon energy meets iron discipline.</p>
+      <button id="heroAuthBtn" class="auth-btn" style="font-size:1.5rem; padding:1.2rem 3.5rem;">Get Started</button>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" data-aos="fade-up">
+    <h2>ABOUT US</h2>
+    <p class="about-text">
+      Gym Flow Karachi – born in the streets of Sindh. We turn average into unstoppable.
+      Top-tier gear, elite trainers, zero excuses vibe. Join the squad that's rewriting what's possible.
+    </p>
+    <div class="grid">
+      <div class="card" data-aos="zoom-in" data-aos-delay="100">
+        <h3>Vision</h3>
+        <p>Build Pakistan's most savage fitness army – one rep at a time.</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="200">
+        <h3>Core</h3>
+        <p>Grind • Respect • No Mercy • Family</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="300">
+        <h3>Since 2023</h3>
+        <p>From 40 warriors → now 2000+ beasts owning the iron.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timings -->
+  <section id="timings" data-aos="fade-up">
+    <h2>GYM TIMINGS</h2>
+    <div class="grid">
+      <div class="card" data-aos="zoom-in" data-aos-delay="100">
+        <h3>Mon – Fri</h3>
+        <p>5:00 AM – 12:00 Midnight</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="200">
+        <h3>Saturday</h3>
+        <p>6:00 AM – 11:00 PM</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="300">
+        <h3>Sunday</h3>
+        <p>7:00 AM – 10:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans" data-aos="fade-up">
+    <h2>MEMBERSHIP PLANS</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>POWER</h3>
+        <p style="font-size:2.6rem; color:#39ff14; margin:1.2rem 0;">PKR 2,499</p>
+        <p>/ month</p>
+      </div>
+      <div class="card">
+        <h3>BEAST</h3>
+        <p style="font-size:2.6rem; color:#39ff14; margin:1.2rem 0;">PKR 6,499</p>
+        <p>/ 3 months</p>
+      </div>
+      <div class="card">
+        <h3>LEGEND</h3>
+        <p style="font-size:2.6rem; color:#39ff14; margin:1.2rem 0;">PKR 19,999</p>
+        <p>/ year</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" data-aos="fade-up">
+    <h2>CONTACT US</h2>
+    <div class="contact-info">
+      <p><strong>Gym Flow Karachi</strong></p>
+      <p>Clifton Block 5, near Dolmen Mall</p>
+      <p>Call: <a href="tel:+923001234567">+92 300 1234567</a></p>
+      <p>Email: <a href="mailto:info@gymflow.pk">info@gymflow.pk</a></p>
+      <p>IG: @gymflowkarachi</p>
+      <p style="margin-top:2.5rem; font-size:1.6rem;">Hit us up – we're grinding 24/7.</p>
+    </div>
+  </section>
+
+  <!-- Auth Modal -->
+  <div class="modal active" id="authModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">×</span>
+
+      <div id="loginForm">
+        <h2>LOGIN</h2>
+        <div class="form-group">
+          <input type="email" id="loginEmail" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="loginPass" placeholder="Password" required>
+        </div>
+        <button class="submit-btn" onclick="login()">ENTER THE FLOW</button>
+        <div class="switch-link" style="margin-top:1.8rem; text-align:center; color:#888;">
+          New beast? <a href="#" style="color:#39ff14;" onclick="switchForm('signup')">Sign Up</a>
+        </div>
+      </div>
+
+      <div id="signupForm" style="display:none;">
+        <h2>SIGN UP</h2>
+        <div class="form-group">
+          <input type="text" id="signupName" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="signupEmail" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="signupPass" placeholder="Password" required>
+        </div>
+        <button class="submit-btn" onclick="signup()">JOIN THE SQUAD</button>
+        <div class="switch-link" style="margin-top:1.8rem; text-align:center; color:#888;">
+          Already in? <a href="#" style="color:#39ff14;" onclick="switchForm('login')">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Gym Flow Karachi – No Excuses Zone</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script>
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqo2i4u6KIcM6ze8d0CuiABz_IUqTnIZA",
+      authDomain: "itness-bbef0.firebaseapp.com",
+      projectId: "itness-bbef0",
+      storageBucket: "itness-bbef0.firebasestorage.app",
+      messagingSenderId: "541740479557",
+      appId: "1:541740479557:web:c6f1d7336c3c9cbec05f2c",
+      measurementId: "G-V6P4M5J19T"
+    };
+
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+  </script>
+
+  <script>
+    AOS.init({ duration: 1100, once: true, offset: 100 });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    const authBtn = document.getElementById('authBtn');
+    const heroAuthBtn = document.getElementById('heroAuthBtn');
+
+    // ----------- AUTH FUNCTIONS -----------
+    function updateUI(user = null) {
+      if (user) {
+        authBtn.textContent = 'Logout';
+        heroAuthBtn.textContent = 'Dashboard';
+        authBtn.onclick = logout;
+        heroAuthBtn.onclick = () => alert('Member Dashboard coming soon bro 🔥');
+        closeModal();
+      } else {
+        authBtn.textContent = 'Login';
+        heroAuthBtn.textContent = 'Get Started';
+        authBtn.onclick = () => openModal('login');
+        heroAuthBtn.onclick = () => openModal('login');
+      }
+    }
+
+    function login() {
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPass').value;
+      if (email && pass) {
+        auth.signInWithEmailAndPassword(email, pass)
+          .then(userCredential => {
+            alert(`Welcome back ${userCredential.user.email} 💪`);
+            updateUI(userCredential.user);
+          })
+          .catch(error => alert(error.message));
+      } else {
+        alert('Fill both fields yaar');
+      }
+    }
+
+    function signup() {
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const pass = document.getElementById('signupPass').value;
+      if (name && email && pass) {
+        auth.createUserWithEmailAndPassword(email, pass)
+          .then(userCredential => {
+            userCredential.user.updateProfile({ displayName: name });
+            alert('Account created! Now login and start grinding.');
+            switchForm('login');
+          })
+          .catch(error => alert(error.message));
+      } else {
+        alert('Fill all fields yaar');
+      }
+    }
+
+    function logout() {
+      auth.signOut().then(() => {
+        alert('Logged out! See you in the gym bro');
+        updateUI(null);
+        openModal('login');
+      });
+    }
+
+    function openModal(type = 'login') {
+      document.getElementById('authModal').classList.add('active');
+      switchForm(type);
+    }
+
+    function closeModal() {
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function switchForm(type) {
+      document.getElementById('loginForm').style.display = type === 'login' ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = type === 'signup' ? 'block' : 'none';
+    }
+
+    document.getElementById('authModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('authModal')) closeModal();
+    });
+
+    // ----------- INIT ----------- 
+    auth.onAuthStateChanged(user => {
+      updateUI(user);
+      if (!user) {
+        document.getElementById('authModal').classList.add('active');
+      }
+    });
+  </script>
+</body>
+
+</html>
